@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "currency": "EUR",
+  "lastChecked": "2026-11-28T15:07:21Z",
+  "lastChanged": "2026-11-28T15:07:21Z",
+  "operators": {
+    "digi": {
+      "name": "DIGI",
+      "parentGroup": "DIGI",
+      "source": "auto-scraped",
+      "coverageUrl": "https://www.digi.pt/cobertura-internet",
+      "loyaltyMonths": {
+        "internet": 3,
+        "mobile": 0
+      },
+      "internet": [
+        {
+          "id": "fibra_500",
+          "label": "Fibra 500 Mbps",
+          "speedMbps": 500,
+          "monthlyPrice": 7.0
+        },
+        {
+          "id": "fibra_1g",
+          "label": "Fibra 1 Gbps",
+          "speedMbps": 1000,
+          "monthlyPrice": 10.0
+        },
+        {
+          "id": "fibra_10g",
+          "label": "PRO-DIGI 10 Gbps",
+          "speedMbps": 10000,
+          "monthlyPrice": 15.0
+        }
+      ],
+      "tv": {
+        "availableStandalone": false,
+        "requiresInternet": true,
+        "channels": 80,
+        "label": "DIGI TV (+80 canais)",
+        "monthlyPriceWithNet": 12.0,
+        "monthlyPriceWithNetAndUnlimitedMobile": 10.0
+      },
+      "mobile": [
+        {
+          "id": "50gb",
+          "label": "50 GB",
+          "dataGb": 50,
+          "availableWithNet": true,
+          "pricingByLines": {
+            "1": 4.0,
+            "2": 4.0,
+            "3+": 4.0
+          },
+          "pricingWithNetByLines": {
+            "1": 4.0,
+            "2": 4.0,
+            "3+": 4.0
+          }
+        },
+        {
+          "id": "150gb",
+          "label": "150 GB",
+          "dataGb": 150,
+          "availableWithNet": false,
+          "pricingByLines": {
+            "1": 5.0,
+            "2": 5.0,
+            "3+": 5.0
+          },
+          "pricingWithNetByLines": null
+        },
+        {
+          "id": "200gb",
+          "label": "200 GB",
+          "dataGb": 200,
+          "availableWithNet": true,
+          "pricingByLines": {
+            "1": 7.0,
+            "2": 7.0,
+            "3+": 7.0
+          },
+          "pricingWithNetByLines": {
+            "1": 7.0,
+            "2": 7.0,
+            "3+": 7.0
+          }
+        },
+        {
+          "id": "unlimited",
+          "label": "Ilimitado",
+          "dataGb": null,
+          "availableWithNet": true,
+          "pricingByLines": {
+            "1": 6.0,
+            "2": 5.5,
+            "3+": 5.0
+          },
+          "pricingWithNetByLines": {
+            "1": 5.0,
+            "2": 4.5,
+            "3+": 4.0
+          }
+        }
+      ],
+      "lastChecked": "2026-11-28T15:07:21Z",
+      "lastChanged": "2026-11-28T15:07:21Z"
+    },
+    "woo": {
+      "name": "WOO",
+      "parentGroup": "NOS",
+      "source": "auto-scraped",
+      "coverageUrl": "https://www.woo.pt/",
+      "loyaltyMonths": {
+        "internet": 3,
+        "mobile": 0
+      },
+      "internet": [
+        {
+          "id": "fibra_1g",
+          "label": "Fibra 1 Gbps",
+          "speedMbps": 1000,
+          "monthlyPrice": 15.0
+        }
+      ],
+      "tv": {
+        "availableStandalone": false,
+        "requiresInternet": true,
+        "channels": 70,
+        "label": "WOO TV (+70 canais)",
+        "addonPriceWithNet": 7.0
+      },
+      "mobile": [
+        {
+          "id": "100gb",
+          "label": "100 GB",
+          "dataGb": 100,
+          "monthlyPrice": 5.0
+        },
+        {
+          "id": "unlimited",
+          "label": "Ilimitado",
+          "dataGb": null,
+          "monthlyPrice": 7.0
+        }
+      ],
+      "bundles": {
+        "net_tv": 22.0,
+        "net_mobile_100gb": 20.0,
+        "net_mobile_unlimited": 22.0,
+        "net_tv_mobile_100gb": 25.0,
+        "net_tv_mobile_unlimited": 27.0
+      },
+      "lastChecked": "2026-11-28T15:07:21Z",
+      "lastChanged": "2026-11-28T15:07:21Z"
+    },
+    "uzo": {
+      "name": "UZO",
+      "parentGroup": "MEO",
+      "source": "auto-scraped",
+      "coverageUrl": "https://www.uzo.pt/",
+      "loyaltyMonths": {
+        "internet": 3,
+        "mobile": 0
+      },
+      "internet": [
+        {
+          "id": "fibra_1g",
+          "label": "Fibra 1 Gbps",
+          "speedMbps": 1000,
+          "monthlyPrice": 15.0
+        }
+      ],
+      "tv": {
+        "availableStandalone": false,
+        "requiresInternet": true,
+        "channels": 70,
+        "label": "UZO TV (+70 canais)",
+        "addonPriceWithNet": 7.0
+      },
+      "mobile": [
+        {
+          "id": "100gb",
+          "label": "100 GB",
+          "dataGb": 100,
+          "monthlyPrice": 5.0
+        },
+        {
+          "id": "unlimited",
+          "label": "Ilimitado",
+          "dataGb": null,
+          "monthlyPrice": 7.0
+        }
+      ],
+      "bundles": {
+        "net_tv": 22.0,
+        "net_mobile_100gb": 20.0,
+        "net_mobile_unlimited": 22.0,
+        "net_tv_mobile_100gb": 25.0,
+        "net_tv_mobile_unlimited": 27.0
+      },
+      "lastChecked": "2026-11-28T15:07:21Z",
+      "lastChanged": "2026-11-28T15:07:21Z"
+    },
+    "amigo": {
+      "name": "Amigo",
+      "parentGroup": "Vodafone",
+      "source": "manual-verified",
+      "lastVerified": "2026-11-28",
+      "note": "oteuamigo.pt uses hCaptcha bot protection; verify manually on oteuamigo.pt",
+      "coverageUrl": "https://www.oteuamigo.pt/",
+      "loyaltyMonths": {
+        "internet": 3,
+        "mobile": 0
+      },
+      "internet": [
+        {
+          "id": "fibra_1g",
+          "label": "Fibra 1 Gbps",
+          "speedMbps": 1000,
+          "monthlyPrice": 15.0
+        }
+      ],
+      "tv": {
+        "availableStandalone": false,
+        "requiresInternet": true,
+        "channels": 70,
+        "label": "Amigo TV (+70 canais)",
+        "addonPriceWithNet": 7.0
+      },
+      "mobile": [
+        {
+          "id": "100gb",
+          "label": "100 GB",
+          "dataGb": 100,
+          "monthlyPrice": 5.0
+        },
+        {
+          "id": "unlimited",
+          "label": "Ilimitado",
+          "dataGb": null,
+          "monthlyPrice": 7.0
+        }
+      ],
+      "bundles": {
+        "net_tv": 22.0,
+        "net_mobile_100gb": 20.0,
+        "net_mobile_unlimited": 22.0,
+        "net_tv_mobile_100gb": 25.0,
+        "net_tv_mobile_unlimited": 27.0
+      }
+    }
+  }
+}
