@@ -73,6 +73,9 @@ const I18N = {
     coverageLink: "Ver cobertura",
     sameGroupWarning: (curr, target) =>
       `Atenção: A ${target} pertence ao mesmo grupo da ${curr}. A mudança interna durante o período de fidelização pode ter regras específicas ou manter encargos.`,
+    nowoDigiTag: "0€ penalização (NOWO→DIGI)",
+    nowoDigiNotice:
+      "A NOWO integra o grupo DIGI: clientes NOWO que migrem para a DIGI não pagam penalização de fidelização (0€). Para outras operadoras (WOO, UZO, Amigo), a penalização contratual mantém-se.",
     summaryGood: (op, net, beMonth, rem) =>
       `Mesmo pagando a penalização, poupa ${net} até ao fim dos ${rem} meses atuais. Recupera o custo de saída ao fim de ${beMonth}.`,
     summaryNoLoyalty: (op, monthlySave) =>
@@ -167,6 +170,9 @@ const I18N = {
     coverageLink: "Check coverage",
     sameGroupWarning: (curr, target) =>
       `Heads up: ${target} belongs to the same parent group as ${curr}. Switching internally during a loyalty period may still incur fees or special rules.`,
+    nowoDigiTag: "€0 penalty (NOWO→DIGI)",
+    nowoDigiNotice:
+      "NOWO is part of the DIGI group: NOWO customers migrating to DIGI pay €0 early termination penalty. Switching to other operators (WOO, UZO, Amigo) still incurs your contract penalty.",
     summaryGood: (op, net, beMonth, rem) =>
       `Even after paying the exit penalty, you save ${net} before your remaining ${rem} months end. Break-even happens at month ${beMonth}.`,
     summaryNoLoyalty: (op, monthlySave) =>
@@ -466,19 +472,22 @@ function updateUI() {
 
   const active = offers.find((o) => o.key === state.selectedOpKey) || cheapest;
 
+  const penaltyForOp = (opKey) => (currentIsp === "NOWO" && opKey === "digi" ? 0 : penalty);
+  const activePenalty = penaltyForOp(active.key);
+
   const stayTotal = currentMonthly * remainingMonths;
-  const switchTotal = penalty + active.monthly * remainingMonths;
+  const switchTotal = activePenalty + active.monthly * remainingMonths;
   const netSavings = stayTotal - switchTotal;
   const monthlyDiff = currentMonthly - active.monthly;
-  const breakEvenMonths = monthlyDiff > 0 ? penalty / monthlyDiff : null;
+  const breakEvenMonths = monthlyDiff > 0 ? activePenalty / monthlyDiff : null;
 
   // Verdict card
   $("verdict-kicker").textContent = `${t.verdictKicker} ${active.opData.name}`;
   $("verdict-headline").textContent = `${active.opData.name} · ${formatEur(active.monthly)}/${state.lang === "pt" ? "mês" : "mo"}`;
 
   const badge = $("verdict-badge");
-  if (remainingMonths === 0 && monthlyDiff > 0) {
-    badge.textContent = t.badgeNoLoyalty;
+  if ((remainingMonths === 0 || activePenalty === 0) && monthlyDiff > 0) {
+    badge.textContent = activePenalty === 0 && remainingMonths > 0 ? t.nowoDigiTag : t.badgeNoLoyalty;
     badge.className = "verdict-badge is-good";
     $("verdict-summary").textContent = t.summaryNoLoyalty(active.opData.name, formatEur(monthlyDiff));
   } else if (monthlyDiff <= 0) {
@@ -521,7 +530,7 @@ function updateUI() {
 
   $("kpi-switch-total").textContent = formatEur(switchTotal);
   $("kpi-switch-sub").textContent = t.kpiSwitchSub(
-    formatEur(penalty),
+    formatEur(activePenalty),
     formatEur(active.monthly),
     remainingMonths
   );
@@ -535,16 +544,18 @@ function updateUI() {
       ? t.breakevenImmediate
       : t.breakevenSub(breakEvenMonths.toFixed(1));
 
-  renderChart(currentMonthly, active.monthly, penalty, remainingMonths);
+  renderChart(currentMonthly, active.monthly, activePenalty, remainingMonths);
 
   // Operator comparison list
   const listEl = $("operator-list");
   listEl.innerHTML = "";
   offers.forEach((offer) => {
-    const opNet = stayTotal - (penalty + offer.monthly * remainingMonths);
+    const opPenalty = penaltyForOp(offer.key);
+    const opNet = stayTotal - (opPenalty + offer.monthly * remainingMonths);
     const isBest = offer.monthly === cheapest.monthly;
     const isSelected = offer.key === active.key;
     const isAuto = offer.opData.source === "auto-scraped";
+    const isNowoDigi = currentIsp === "NOWO" && offer.key === "digi" && remainingMonths > 0;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -554,6 +565,7 @@ function updateUI() {
         <div class="op-title-line">
           <span class="op-name">${offer.opData.name}</span>
           ${isBest ? `<span class="op-tag best">${t.bestChoice}</span>` : ""}
+          ${isNowoDigi ? `<span class="op-tag best">${t.nowoDigiTag}</span>` : ""}
           <span class="op-tag">${isAuto ? t.autoTag : t.manualTag}</span>
         </div>
         <div class="op-desc">${offer.description}</div>
@@ -577,13 +589,16 @@ function updateUI() {
     listEl.appendChild(btn);
   });
 
-  // Same parent group warning
+  // Same parent group / NOWO->DIGI notice
   const sameGroup =
     remainingMonths > 0 &&
     active.opData.parentGroup &&
     active.opData.parentGroup.toLowerCase() === currentIsp.toLowerCase();
   const warnEl = $("same-group-warning");
-  if (sameGroup) {
+  if (currentIsp === "NOWO" && remainingMonths > 0) {
+    warnEl.textContent = t.nowoDigiNotice;
+    warnEl.classList.remove("hidden");
+  } else if (sameGroup) {
     warnEl.textContent = t.sameGroupWarning(currentIsp, active.opData.name);
     warnEl.classList.remove("hidden");
   } else {
