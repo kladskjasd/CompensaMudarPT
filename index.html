@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compensa Mudar? — Simulador de Fidelização e Operadoras Low-Cost em Portugal</title>
+  <meta
+    name="description"
+    content="Descubra se compensa pagar a penalização de saída do seu contrato atual (MEO, NOS, Vodafone) para mudar para a DIGI, WOO, UZO ou Amigo. Preços atualizados semanalmente."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">€⇄</span>
+        <div>
+          <span class="brand-name" data-i18n="brandName">Compensa Mudar?</span>
+          <span class="brand-sub" data-i18n="brandSub">Simulador Telecom PT</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="freshness-pill" id="freshness-badge" title="">
+          <span class="freshness-dot" aria-hidden="true"></span>
+          <span id="freshness-text">A carregar preços...</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" id="lang-pt" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
+        </div>
+        <button
+          type="button"
+          class="theme-btn"
+          id="theme-toggle"
+          aria-label="Alternar modo escuro"
+          title="Alternar modo escuro"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1 id="hero-title" data-i18n="heroTitle">Vale a pena rescindir o contrato e mudar para uma low-cost?</h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        Introduza o valor da sua fatura atual, os meses de fidelização restantes e compare o custo real de sair agora versus esperar pelo fim do contrato.
+      </p>
+    </section>
+
+    <div class="calculator-grid">
+      <!-- LEFT COLUMN: INPUTS -->
+      <div class="inputs-column">
+        <!-- STEP 1: CURRENT CONTRACT -->
+        <section class="card" aria-labelledby="step1-title">
+          <div class="card-header">
+            <span class="step-num">1</span>
+            <h2 id="step1-title" data-i18n="step1Title">O seu contrato atual</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="current-isp" data-i18n="currentIspLabel">Operadora atual</label>
+              <select id="current-isp">
+                <option value="MEO">MEO</option>
+                <option value="NOS">NOS</option>
+                <option value="Vodafone">Vodafone</option>
+                <option value="NOWO">NOWO</option>
+                <option value="Outro" data-i18n="otherIsp">Outra</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="current-monthly" data-i18n="currentMonthlyLabel">Mensalidade atual (€/mês)</label>
+              <div class="input-with-unit">
+                <input
+                  type="number"
+                  id="current-monthly"
+                  min="1"
+                  max="500"
+                  step="0.5"
+                  value="55"
+                />
+                <span class="unit">€/mês</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field-spaced">
+            <div class="label-row">
+              <label for="remaining-months" data-i18n="remainingMonthsLabel">Meses de fidelização restantes</label>
+              <span class="mono-value" id="remaining-months-display">10 meses</span>
+            </div>
+            <input
+              type="range"
+              id="remaining-months"
+              min="0"
+              max="24"
+              step="1"
+              value="10"
+            />
+            <div class="range-ticks" aria-hidden="true">
+              <span>0</span>
+              <span>6</span>
+              <span>12</span>
+              <span>18</span>
+              <span>24 meses</span>
+            </div>
+          </div>
+
+          <!-- PENALTY MODE -->
+          <div class="penalty-box">
+            <div class="label-row">
+              <span class="field-label" data-i18n="penaltyModeLabel">Penalização por saída antecipada</span>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Modo de cálculo da penalização">
+              <button
+                type="button"
+                class="seg-btn active"
+                id="mode-exact-btn"
+                data-mode="exact"
+                data-i18n="penaltyExactBtn"
+              >
+                Tenho o valor da fatura
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                id="mode-estimate-btn"
+                data-mode="estimate"
+                data-i18n="penaltyEstimateBtn"
+              >
+                Estimar pela Lei (ANACOM)
+              </button>
+            </div>
+
+            <div id="exact-penalty-panel" class="penalty-panel">
+              <div class="field">
+                <label for="exact-penalty" data-i18n="exactPenaltyLabel">Valor da penalização na fatura (€)</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="exact-penalty"
+                    min="0"
+                    max="2000"
+                    step="1"
+                    value="120"
+                  />
+                  <span class="unit">€</span>
+                </div>
+                <p class="field-hint" data-i18n="exactPenaltyHint">
+                  Consulte a 2.ª ou 3.ª página da sua fatura ou a app da operadora (ex.: MyMEO, MyNOS, MyVodafone).
+                </p>
+              </div>
+            </div>
+
+            <div id="estimate-penalty-panel" class="penalty-panel hidden">
+              <div class="field">
+                <label for="contract-phase" data-i18n="contractPhaseLabel">Fase do contrato (Lei n.º 16/2022)</label>
+                <select id="contract-phase">
+                  <option value="year1" data-i18n="phaseYear1">1.º ano de fidelização inicial (teto: 50%)</option>
+                  <option value="year2" data-i18n="phaseYear2">2.º ano de fidelização inicial (teto: 30%)</option>
+                  <option value="renewal" data-i18n="phaseRenewal">Refidelização sem alteração de instalação (teto: 30%)</option>
+                </select>
+              </div>
+
+              <div class="form-grid field-spaced">
+                <div class="field">
+                  <label for="advantage-total" data-i18n="advantageLabel">Vantagem conferida total (€, opcional)</label>
+                  <div class="input-with-unit">
+                    <input
+                      type="number"
+                      id="advantage-total"
+                      min="0"
+                      max="2000"
+                      step="1"
+                      placeholder="Ex: 240"
+                    />
+                    <span class="unit">€</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="total-loyalty-months" data-i18n="totalLoyaltyLabel">Fidelização total do contrato</label>
+                  <select id="total-loyalty-months">
+                    <option value="24" selected>24 meses</option>
+                    <option value="12">12 meses</option>
+                    <option value="6">6 meses</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="estimated-result-bar">
+                <span data-i18n="estimatedMaxLabel">Penalização máxima estimada:</span>
+                <strong class="mono-value" id="estimated-penalty-value">€165,00</strong>
+              </div>
+              <p class="field-hint" data-i18n="estimateHint">
+                A lei limita os encargos ao menor valor entre a percentagem das mensalidades vincendas (50% ou 30%) e a vantagem conferida proporcional.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: DESIRED SERVICES -->
+        <section class="card" aria-labelledby="step2-title">
+          <div class="card-header">
+            <span class="step-num">2</span>
+            <h2 id="step2-title" data-i18n="step2Title">Serviços que pretende contratar</h2>
+          </div>
+
+          <div class="service-toggles">
+            <label class="toggle-card" for="toggle-internet">
+              <div class="toggle-info">
+                <strong data-i18n="serviceInternet">Internet Fixa (Fibra)</strong>
+                <span data-i18n="serviceInternetDesc">Router incluído, 3 meses de fidelização</span>
+              </div>
+              <input type="checkbox" id="toggle-internet" class="switch-input" checked />
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-card" for="toggle-tv">
+              <div class="toggle-info">
+                <strong data-i18n="serviceTv">Televisão</strong>
+                <span data-i18n="serviceTvDesc">+70 a +80 canais (App TV / Box Android)</span>
+              </div>
+              <input type="checkbox" id="toggle-tv" class="switch-input" checked />
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-card" for="toggle-mobile">
+              <div class="toggle-info">
+                <strong data-i18n="serviceMobile">Telemóvel (5G)</strong>
+                <span data-i18n="serviceMobileDesc">Sem fidelização, chamadas/SMS incluídos</span>
+              </div>
+              <input type="checkbox" id="toggle-mobile" class="switch-input" checked />
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div id="tv-requires-net-notice" class="inline-notice hidden" role="status">
+            <span data-i18n="tvRequiresNetNote">
+              Nota: Nas operadoras low-cost (DIGI, WOO, UZO, Amigo), o serviço de TV requer Internet Fixa. A Fibra foi incluída automaticamente.
+            </span>
+          </div>
+
+          <div id="no-service-notice" class="inline-notice warning hidden" role="alert">
+            <span data-i18n="noServiceNote">Selecione pelo menos um serviço para calcular a comparação.</span>
+          </div>
+
+          <div class="sub-options">
+            <div class="field" id="internet-speed-group">
+              <label for="digi-speed" data-i18n="digiSpeedLabel">Velocidade Fibra na DIGI (WOO/UZO/Amigo: sempre 1 Gbps)</label>
+              <select id="digi-speed">
+                <option value="fibra_500">500 Mbps (DIGI €7/mês)</option>
+                <option value="fibra_1g" selected>1 Gbps (DIGI €10/mês — comparação direta)</option>
+                <option value="fibra_10g">10 Gbps PRO-DIGI (DIGI €15/mês)</option>
+              </select>
+            </div>
+
+            <div class="form-grid" id="mobile-options-group">
+              <div class="field">
+                <label for="mobile-tier" data-i18n="mobileTierLabel">Dados móveis por cartão</label>
+                <select id="mobile-tier">
+                  <option value="standard" selected data-i18n="tierStandard">Base (DIGI 50GB · WOO/UZO/Amigo 100GB)</option>
+                  <option value="high" data-i18n="tierHigh">Elevado (DIGI 200GB · Outras Ilimitado)</option>
+                  <option value="unlimited" data-i18n="tierUnlimited">Dados Ilimitados (todas)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mobile-lines" data-i18n="mobileLinesLabel">N.º de cartões móveis</label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="lines-dec" aria-label="Menos um cartão">−</button>
+                  <span class="mono-value" id="mobile-lines-display">1</span>
+                  <button type="button" class="stepper-btn" id="lines-inc" aria-label="Mais um cartão">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: RESULTS -->
+      <div class="results-column">
+        <!-- VERDICT SUMMARY -->
+        <section class="card verdict-card" id="verdict-card" aria-live="polite">
+          <div class="verdict-top">
+            <div>
+              <span class="verdict-kicker" id="verdict-kicker" data-i18n="verdictKicker">Melhor alternativa para si</span>
+              <h2 class="verdict-headline" id="verdict-headline">—</h2>
+            </div>
+            <div class="verdict-badge" id="verdict-badge">—</div>
+          </div>
+
+          <p class="verdict-summary" id="verdict-summary">—</p>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpiStay">Ficar até ao fim</span>
+              <strong class="kpi-value mono-value" id="kpi-stay-total">—</strong>
+              <span class="kpi-sub" id="kpi-stay-sub">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpiSwitch">Mudar agora (+ penalização)</span>
+              <strong class="kpi-value mono-value" id="kpi-switch-total">—</strong>
+              <span class="kpi-sub" id="kpi-switch-sub">—</span>
+            </div>
+            <div class="kpi kpi-highlight">
+              <span class="kpi-label" data-i18n="kpiNet">Saldo até ao fim do contrato</span>
+              <strong class="kpi-value mono-value" id="kpi-net-savings">—</strong>
+              <span class="kpi-sub" id="kpi-breakeven">—</span>
+            </div>
+          </div>
+
+          <!-- CUMULATIVE COST CHART -->
+          <div class="chart-wrapper">
+            <div class="chart-header">
+              <h3 data-i18n="chartTitle">Custo acumulado: Ficar vs. Mudar agora (24 meses)</h3>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot dot-stay"></i><span data-i18n="legendStay">Contrato atual</span></span>
+                <span class="legend-item"><i class="dot dot-switch"></i><span data-i18n="legendSwitch">Nova operadora + penalização</span></span>
+              </div>
+            </div>
+            <div id="chart-container" class="chart-container"></div>
+          </div>
+        </section>
+
+        <!-- ALL 4 OPERATORS COMPARISON -->
+        <section class="card" aria-labelledby="compare-title">
+          <div class="card-header">
+            <span class="step-num">3</span>
+            <h2 id="compare-title" data-i18n="compareTitle">Comparação entre as 4 low-cost</h2>
+          </div>
+          <p class="compare-subtitle" data-i18n="compareSubtitle">
+            Clique numa operadora para ver o detalhe do cálculo e o gráfico de retorno.
+          </p>
+
+          <div class="operator-list" id="operator-list"></div>
+
+          <div id="same-group-warning" class="inline-notice warning hidden"></div>
+        </section>
+
+        <!-- LEGAL & PRACTICAL NOTES -->
+        <section class="card notes-card">
+          <h3 data-i18n="notesTitle">Pontos a ter em conta antes de mudar</h3>
+          <ul class="notes-list" id="notes-list">
+            <li data-i18n="note1">
+              <strong>Rescisão sem penalização (Lei n.º 16/2022):</strong> Pode sair com 0€ de encargos em caso de alteração contratual desfavorável, mudança de morada sem cobertura equivalente, desemprego involuntário ou incapacidade superior a 60 dias (perda de rendimento ≥ 20%).
+            </li>
+            <li data-i18n="note2">
+              <strong>Cobertura de Fibra:</strong> Confirme sempre a disponibilidade de fibra ótica na sua morada antes de pedir o cancelamento do serviço atual.
+            </li>
+            <li data-i18n="note3">
+              <strong>Serviço de TV:</strong> As ofertas low-cost incluem ~70–80 canais via app/box Android, sem canais premium ou box tradicional com gravações avançadas.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerDisclaimer">
+        Projeto independente, sem afiliação ou compensação por parte de nenhuma operadora. Os valores apresentados são indicativos e não garantidos — confirme sempre o valor exato na sua fatura e no site da operadora.
+      </p>
+      <p class="footer-meta" id="footer-meta"></p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
