@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "currency": "EUR",
-  "lastChecked": "2026-11-28T15:37:42Z",
+  "lastChecked": "2026-11-30T17:39:54Z",
   "lastChanged": "2026-11-28T15:07:21Z",
   "operators": {
     "digi": {
@@ -103,7 +103,7 @@
           }
         }
       ],
-      "lastChecked": "2026-11-28T15:37:42Z",
+      "lastChecked": "2026-11-30T17:39:54Z",
       "lastChanged": "2026-11-28T15:07:21Z"
     },
     "woo": {
@@ -151,7 +151,7 @@
         "net_tv_mobile_100gb": 25.0,
         "net_tv_mobile_unlimited": 27.0
       },
-      "lastChecked": "2026-11-28T15:37:42Z",
+      "lastChecked": "2026-11-30T17:39:54Z",
       "lastChanged": "2026-11-28T15:07:21Z"
     },
     "uzo": {
@@ -199,7 +199,7 @@
         "net_tv_mobile_100gb": 25.0,
         "net_tv_mobile_unlimited": 27.0
       },
-      "lastChecked": "2026-11-28T15:37:42Z",
+      "lastChecked": "2026-11-30T17:39:54Z",
       "lastChanged": "2026-11-28T15:07:21Z"
     },
     "amigo": {
