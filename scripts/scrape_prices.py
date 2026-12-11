@@ -243,8 +243,8 @@ def scrape_uzo() -> dict[str, Any]:
             raise ValueError(f"UZO pattern not found: {name}")
         return assert_price(f"UZO {name}", parse_euro(m.group(1)))
 
-    net_1g = find_uzo(r"€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês\s*Downloads super rápidos\?.*?Net Fibra 1Gbps", "Net Fibra 1Gbps")
-    net_tv = find_uzo(r"€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês\s*Ver o que queres.*?TV com mais de 70 canais", "Net + TV")
+    net_1g = find_uzo(r"€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês(?:(?!€\s*\d+).){0,120}Net Fibra 1Gbps", "Net Fibra 1Gbps")
+    net_tv = find_uzo(r"€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês(?:(?!€\s*\d+).){0,120}TV com mais de 70 canais", "Net + TV")
     net_mov_100 = find_uzo(r"Net Fibra \+ Móvel 100GB\s*€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês", "Net + Movel 100GB")
     net_tv_mov_100 = find_uzo(r"Net Fibra \+ Móvel 100GB \+ TV\s*€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês", "Net + Movel 100GB + TV")
     mov_100 = find_uzo(r"100GB sem fidelização\s*€\s*(\d+(?:[.,]\d+)?)\s*/\s*mês", "Movel 100GB")
